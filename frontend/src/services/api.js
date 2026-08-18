@@ -1,7 +1,9 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+import { Client } from '@gradio/client'
+
+const SPACE_NAME = 'mshayan8401/ml-research-critic-api'
 
 export class ApiError extends Error {
-  constructor(message, status) {
+  constructor(message, status = 0) {
     super(message)
     this.name = 'ApiError'
     this.status = status
@@ -9,51 +11,58 @@ export class ApiError extends Error {
 }
 
 /**
- * Send a research idea to the backend and return the structured critique.
- * Throws ApiError with a message that's safe to show directly to the user.
+ * Connect to the Hugging Face Gradio Space
+ * and submit an ML/AI research idea.
  */
 export async function critiqueIdea(idea, { signal } = {}) {
-  let response
+  if (!idea || !idea.trim()) {
+    throw new ApiError('Please enter an ML/AI research idea.')
+  }
+
   try {
-    response = await fetch(`${API_URL}/api/critique`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ idea }),
-      signal,
+    // Allow cancellation before starting the request
+    if (signal?.aborted) {
+      throw new DOMException('Request aborted', 'AbortError')
+    }
+
+    const client = await Client.connect(SPACE_NAME)
+
+    if (signal?.aborted) {
+      throw new DOMException('Request aborted', 'AbortError')
+    }
+
+    const result = await client.predict('/critique_idea', {
+      idea: idea.trim(),
     })
+
+    if (!result || !result.data || result.data.length === 0) {
+      throw new ApiError(
+        'The backend returned an empty response.'
+      )
+    }
+
+    const output = result.data[0]
+
+    if (typeof output !== 'string') {
+      return output
+    }
+
+    try {
+      return JSON.parse(output)
+    } catch {
+      throw new ApiError(
+        'The backend returned an invalid JSON response.'
+      )
+    }
   } catch (err) {
-    if (err.name === 'AbortError') throw err
+    if (err?.name === 'AbortError') {
+      throw err
+    }
+
+    console.error('ML Research Critic error:', err)
+
     throw new ApiError(
-      "Can't reach the backend. Check that the FastAPI server is running and VITE_API_URL is correct.",
-      0,
+      'Unable to reach the ML Research Critic backend. Please try again.'
     )
-  }
-
-  let payload = null
-  try {
-    payload = await response.json()
-  } catch {
-    // response wasn't JSON at all
-  }
-
-  if (!response.ok) {
-    const detail =
-      (payload && (payload.detail || payload.error)) ||
-      `Request failed with status ${response.status}.`
-    throw new ApiError(detail, response.status)
-  }
-
-  return payload
-}
-
-/** Quick backend reachability + config check. Never throws. */
-export async function checkHealth() {
-  try {
-    const response = await fetch(`${API_URL}/api/health`)
-    if (!response.ok) return { reachable: false }
-    const data = await response.json()
-    return { reachable: true, ...data }
-  } catch {
-    return { reachable: false }
   }
 }
