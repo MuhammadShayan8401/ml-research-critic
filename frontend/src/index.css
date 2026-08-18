@@ -1,0 +1,100 @@
+/* ============================================================
+   ML Research Critic — design tokens
+   Visual direction: a reviewer's annotated manuscript. Dark ink
+   paper, a serif for the authored research content, a mono face
+   for the reviewer's own marginalia (metrics, verdict, labels),
+   and a rubber-stamp verdict badge as the page's signature element.
+   ============================================================ */
+
+:root {
+  /* Color */
+  --ink-950: #14181d;   /* page background */
+  --ink-900: #1a1f26;   /* panel background */
+  --ink-800: #232a33;   /* raised panel / input background */
+  --ink-700: #2f3844;   /* borders, dividers */
+  --ink-500: #5c6875;   /* muted text */
+  --paper-100: #eae6da; /* primary text, "paper" tone */
+  --paper-300: #c9c4b4; /* secondary text */
+
+  --stamp-red: #c4453f;     /* High Risk */
+  --stamp-amber: #c9922e;   /* Needs More Evidence */
+  --stamp-teal: #4f9d8a;    /* Promising */
+  --stamp-green: #6fae4e;   /* Strong */
+  --stamp-violet: #8b7ec8;  /* Not Well Defined */
+
+  --accent: #c4453f;
+
+  /* Type */
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Layout */
+  --radius: 3px;
+  --max-width: 880px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--ink-950);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 50% -10%, rgba(196, 69, 63, 0.07), transparent),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+  color: var(--paper-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+textarea, input {
+  font-family: inherit;
+}
+
+a {
+  color: var(--stamp-teal);
+}
+
+::selection {
+  background: rgba(196, 69, 63, 0.35);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--stamp-teal);
+  outline-offset: 2px;
+}

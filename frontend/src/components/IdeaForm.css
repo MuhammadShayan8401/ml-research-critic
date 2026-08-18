@@ -1,0 +1,95 @@
+.idea-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.idea-form__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stamp-teal);
+}
+
+.idea-form__textarea {
+  background: var(--ink-800);
+  border: 1px solid var(--ink-700);
+  border-radius: var(--radius);
+  color: var(--paper-100);
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.6;
+  padding: 20px 22px;
+  resize: vertical;
+  min-height: 160px;
+  transition: border-color 0.15s ease;
+}
+
+.idea-form__textarea::placeholder {
+  color: var(--ink-500);
+  font-style: italic;
+}
+
+.idea-form__textarea:focus {
+  outline: none;
+  border-color: var(--stamp-teal);
+}
+
+.idea-form__textarea:disabled {
+  opacity: 0.6;
+}
+
+.idea-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.idea-form__hint {
+  font-size: 13px;
+  color: var(--stamp-amber);
+  font-family: var(--font-mono);
+}
+
+.idea-form__submit {
+  background: var(--accent);
+  color: var(--paper-100);
+  border: none;
+  border-radius: var(--radius);
+  padding: 13px 26px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.idea-form__submit:hover:not(:disabled) {
+  background: #d95850;
+}
+
+.idea-form__submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.idea-form__submit:disabled {
+  background: var(--ink-700);
+  color: var(--ink-500);
+  cursor: not-allowed;
+}
+
+@media (max-width: 560px) {
+  .idea-form__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .idea-form__submit {
+    width: 100%;
+  }
+}

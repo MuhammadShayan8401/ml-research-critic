@@ -1,0 +1,53 @@
+.critique-result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fade-in 0.3s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.critique-result__masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink-700);
+}
+
+.critique-result__eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+
+.critique-result__question {
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--paper-100);
+  max-width: 60ch;
+}
+
+.critique-result__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .critique-result__masthead {
+    flex-direction: column;
+  }
+
+  .critique-result__grid {
+    grid-template-columns: 1fr;
+  }
+}

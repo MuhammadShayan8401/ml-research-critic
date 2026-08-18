@@ -1,0 +1,63 @@
+.verdict-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.verdict-stamp__box {
+  border: 3px solid var(--stamp-color);
+  border-radius: 6px;
+  padding: 10px 20px;
+  transform: rotate(var(--stamp-rotate));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.verdict-stamp__box::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--stamp-color);
+  border-radius: 8px;
+  opacity: 0.4;
+}
+
+.verdict-stamp__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--stamp-color);
+  opacity: 0.85;
+}
+
+.verdict-stamp__text {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stamp-color);
+  white-space: nowrap;
+}
+
+.verdict-stamp__confidence {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper-300);
+  text-transform: capitalize;
+}
+
+.verdict-stamp__confidence strong {
+  color: var(--paper-100);
+}
+
+@media (max-width: 560px) {
+  .verdict-stamp {
+    align-items: flex-start;
+  }
+}
