@@ -40,6 +40,29 @@ React (Vite)  ──POST /api/critique──▶  FastAPI  ──▶  local knowl
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full data
 flow and the reasoning behind each design choice.
 
+## v2 Evaluation Results
+
+I evaluated the agent against six research-critique scenarios:
+
+| Scenario | Expected behavior | Result |
+|---|---|---|
+| Weak hypothesis | Identify an unfalsifiable/weak hypothesis | Pass |
+| Data leakage | Flag potential leakage | Pass |
+| Unfair baseline | Challenge an inappropriate baseline | Pass |
+| Missing information | Identify critical missing details | Pass |
+| Falsification | Propose criteria that could disprove the idea | Pass |
+| Results interpretation | Challenge overclaiming from metrics | Pass |
+
+### Summary
+
+The v2 agent consistently produced structured critiques across the six
+evaluation cases and was able to identify methodological risks rather
+than simply agreeing with the proposed ideas.
+
+The evaluation was manual because the output is generated natural
+language. Results should therefore be interpreted as qualitative
+evaluation rather than a statistically validated benchmark.
+
 ## Folder structure
 
 ```text
@@ -209,6 +232,16 @@ grade directly. Record results in `docs/BUILD_LOG.md`.
   build environment) — see `docs/BUILD_LOG.md` for exactly what was
   and wasn't tested, and run `tests/evaluation_cases.md` yourself
   before relying on it.
+
+## AI Development Transparency
+
+This project was developed with assistance from AI coding and reasoning
+tools, including Claude. AI was used to help with implementation,
+debugging, documentation, and refinement of the agent workflow.
+
+I reviewed the generated code, architecture, prompts, evaluation
+criteria, and final behavior myself, and made the project-specific
+design decisions and validation judgments.
 
 ## Future improvements
 
